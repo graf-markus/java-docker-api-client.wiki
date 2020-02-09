@@ -1,0 +1,105 @@
+# Java Docker API Client
+
+## Usage:
+
+### Setup:
+
+As Dependencies this OSGi Plug-In requires [com.google.gson](https://github.com/google/gson), [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi) and [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi)
+
+```java
+IDockerClient docker = DockerClientBuilder.create().setUrl("http://localhost:2375").build();
+```
+
+### Container:
+#### List Containers
+
+listContainers returns a list of containers. Default only running ones.
+```java
+List<Container> containers = docker.listContainers(); // only running
+List<Container> containers = docker.listContainers(ListContainersParam.allContainer()); // all containers
+```
+
+#### Inspect Container
+
+inspectContainer returns more information of a specific Container
+```java
+ContainerInfo info = docker.inspectContainer("containerId");
+```
+
+#### Create Container
+
+createContainer creates a new Container with the given config
+```java
+ContainerCreation creation = docker.createContainer(ContainerConfig.builder().build());
+```
+
+#### Top Container
+
+topContainer list running processes inside a Container like the Linux top command.
+```java
+TopResults top = docker.topContainer("containerId", "psargs e.g aux");
+```
+
+#### Start Container
+
+startContainer starts a Container if it is not running.
+```java
+docker.startContainer("containerId");
+```
+
+#### Stop Container
+
+stopContainer stops a Container if it is running.
+
+If a time is given the Docker Engine waits the time in Seconds until it stops the Container.
+```java
+docker.stopContainer("containerId");
+docker.stopContainer("containerId", 1000) // time in millisecond
+docker.stopContainer("containerid", 2, TimeUnit.SECONDS);
+```
+
+#### Restart Container
+
+restartContainer restarts a Container.
+
+If a time is given the Docker Engine waits the time in Seconds until it restarts the Container.
+```java
+docker.restartContainer("containerId");
+docker.restartContainer("containerId", 1000) // time in millisecond
+docker.restartContainer("containerid", 2, TimeUnit.SECONDS);
+```
+
+#### Kill Container
+
+killContainer killes a Container with the given id or name and with the given SIGNAL.
+```java
+docker.topContainer("containerId", KillSignal.SIGTERM);
+```
+
+#### Pause Container
+
+pauseContainer pauses a Container with the given id or name.
+```java
+docker.pauseContainer("containerId");
+```
+
+#### Unpause Container
+
+unpauseContainer unpauses a Container with the given id or name.
+```java
+docker.unpauseContainer("containerId");
+```
+
+#### Remove Container
+
+removeContainer removes a Container with the given id or name.
+```java
+docker.removeContainer("containerId", RemoveCotnainersParam.force());
+```
+
+#### Delete Container
+
+deleteContainers delete all stopped Containers.
+```java
+ContainerDeletedInfo info = docker.deleteContainers();
+```
