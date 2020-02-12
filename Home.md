@@ -7,7 +7,7 @@
 As Dependencies this OSGi Plug-In requires [com.google.gson](https://github.com/google/gson), [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi) and [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi)
 
 ```java
-IDockerClient docker = DockerClientBuilder.create().setUrl("http://localhost:2375").build();
+IDockerClient docker = DockerClientBuilder.builder().setUrl("http://localhost:2375").build();
 ```
 
 ### Container:
@@ -28,9 +28,10 @@ ContainerInfo info = docker.inspectContainer("containerId");
 
 #### Create Container
 
-createContainer creates a new Container with the given config
+createContainer creates a new Container with the given config.
 ```java
-ContainerCreation creation = docker.createContainer(ContainerConfig.builder().build());
+ContainerCreation creation = docker.createContainer(ContainerConfig.builder().addCmd("/bin/bash").build());
+ContainerCreation creation = docker.createContainer(ContainerConfig.builder().addCmd("/bin/bash").build(), "name for new Container");
 ```
 
 #### Top Container
@@ -45,6 +46,15 @@ TopResults top = docker.topContainer("containerId", "psargs e.g aux");
 startContainer starts a Container if it is not running.
 ```java
 docker.startContainer("containerId");
+```
+
+#### Run Container
+
+runContainer creates a new Container with the given config and then starts the newly created Container.
+**Attention!** If the HostConfig.autoremove(true) option isn't used, this Method throws an error on the second run.
+```java
+docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build());
+docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build(), "containername");
 ```
 
 #### Stop Container
