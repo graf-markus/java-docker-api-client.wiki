@@ -113,3 +113,31 @@ deleteContainers delete all stopped Containers.
 ```java
 ContainerDeletedInfo info = docker.deleteContainers();
 ```
+
+#### Resize TTY
+
+resizeTTYContainer resizes the TTY for a container.
+```java
+docker.resizeTTYContainer("containerId", 64, 256);
+```
+
+#### Rename Container
+
+renameContianer renames a existing Container.
+```java
+docker.renameContainer("containerId", "newName");
+```
+
+#### Extract To Container
+
+extractToContainer extracts an archive (gzip, xz, bzip2) from the host to the container.
+```java
+docker.extractToContainer("containerId", "/path/in/container", "/path/to/archive");
+```
+
+#### Update Container
+
+updateContainer updates the HostConfigof a Container.
+```java
+ContainerUpdate updateInfo = docker.updateContainer("containerId", HostConfig.builder().build());
+```
