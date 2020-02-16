@@ -137,7 +137,7 @@ docker.extractToContainer("containerId", "/path/in/container", "/path/to/archive
 
 #### Update Container
 
-updateContainer updates the HostConfigof a Container.
+updateContainer updates the HostConfig of a Container.
 ```java
 ContainerUpdate updateInfo = docker.updateContainer("containerId", HostConfig.builder().build());
 ```
@@ -147,7 +147,7 @@ statContainer and statContainerStream gets the current resource usage of a Conta
 
 With statContainer you get the stats once.
 
-With statContainerStream you get the stats continuously. This is running in a seperated Thread. Keep in mind that if the container exists this method doen't throw an error even if the container is not running (e.g stopContainer without removing it or startContainer without the `autoremove` option) and also if you stop a running container, which you have started without the `autoremove` option, on which you listen on the listening doesn't stop but the returned values aren't useful.
+With statContainerStream you get the stats continuously. This is running in a seperated Thread. Keep in mind that if the container exists this method doesn't throw an error even if the container is not running (e.g stopContainer without removing it or startContainer without the `autoremove` option) and also if you stop a running container, which you have started without the `autoremove` option, on which you listen on the listening doesn't stop but the returned values aren't useful.
 ```java
 ContainerStats stats = docker.statContainer("containerId");
 docker.statContainerStream("containerId", IContainerStatListener);
