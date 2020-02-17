@@ -19,19 +19,19 @@ List<Container> containers = docker.listContainers(); // only running
 List<Container> containers = docker.listContainers(ListContainersParam.allContainer()); // all containers
 ```
 
-#### Inspect Container
-
-inspectContainer returns more information of a specific Container
-```java
-ContainerInfo info = docker.inspectContainer("containerId");
-```
-
 #### Create Container
 
 createContainer creates a new Container with the given config.
 ```java
 ContainerCreation creation = docker.createContainer(ContainerConfig.builder().addCmd("/bin/bash").build());
 ContainerCreation creation = docker.createContainer(ContainerConfig.builder().addCmd("/bin/bash").build(), "name for new Container");
+```
+
+#### Inspect Container
+
+inspectContainer returns more information about a specific Container
+```java
+ContainerInfo info = docker.inspectContainer("containerId");
 ```
 
 #### Top Container
@@ -41,20 +41,43 @@ topContainer list running processes inside a Container like the Linux top comman
 TopResults top = docker.topContainer("containerId", "psargs e.g aux");
 ```
 
+#### Inspect Changes
+
+inspectContainerChanges inspects the changes of the Filesystem of the Container.
+```java
+List<ContainerChanges> changes = docker.inspectContainerChanges("containerId");
+```
+
+#### Export Container
+
+exportContainer Export the contents of a Container as a tarball.
+```java
+docker.exportContainer("containerId");
+```
+
+#### Stat Container based on resource usage
+statContainer and statContainerStream gets the current resource usage of a Container.
+
+With statContainer you get the stats once.
+
+With statContainerStream you get the stats continuously. This is running in a seperated Thread. Keep in mind that if the container exists this method doesn't throw an error even if the container is not running (e.g stopContainer without removing it or startContainer without the `autoremove` option) and also if you stop a running container, which you have started without the `autoremove` option, on which you listen on the listening doesn't stop but the returned values aren't useful.
+```java
+ContainerStats stats = docker.statContainer("containerId");
+docker.statContainerStream("containerId", IContainerStatListener);
+```
+
+#### Resize TTY
+
+resizeTTYContainer resizes the TTY for a container.
+```java
+docker.resizeTTYContainer("containerId", 64, 256);
+```
+
 #### Start Container
 
 startContainer starts a Container if it is not running.
 ```java
 docker.startContainer("containerId");
-```
-
-#### Run Container
-
-runContainer creates a new Container with the given config and then starts the newly created Container.
-**Attention!** If the HostConfig.autoremove(true) option isn't used, this Method throws an error on the second run.
-```java
-docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build());
-docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build(), "containername");
 ```
 
 #### Stop Container
@@ -86,6 +109,20 @@ killContainer killes a Container with the given id or name and with the given SI
 docker.topContainer("containerId", KillSignal.SIGTERM);
 ```
 
+#### Update Container
+
+updateContainer updates the HostConfig of a Container.
+```java
+ContainerUpdate updateInfo = docker.updateContainer("containerId", HostConfig.builder().build());
+```
+
+#### Rename Container
+
+renameContianer renames a existing Container.
+```java
+docker.renameContainer("containerId", "newName");
+```
+
 #### Pause Container
 
 pauseContainer pauses a Container with the given id or name.
@@ -100,32 +137,32 @@ unpauseContainer unpauses a Container with the given id or name.
 docker.unpauseContainer("containerId");
 ```
 
+#### Wait for Container
+
+waitForContainer blocks until a container stops, then returns the exit code.
+```java
+ContainerExit exit = docker.waitForContainer("containerId");
+```
+
 #### Remove Container
 
 removeContainer removes a Container with the given id or name.
 ```java
-docker.removeContainer("containerId", RemoveCotnainersParam.force());
+docker.removeContainer("containerId", RemoveContainersParam.force());
 ```
 
-#### Delete Container
+#### File Info
 
-deleteContainers delete all stopped Containers.
+fileInfoContainer gets the Metadata of agiven file or folder inside a Container.
 ```java
-ContainerDeletedInfo info = docker.deleteContainers();
+ContainerFileInfo info = docker.fileInfoContainer("containerId", "/path/to/file");
 ```
 
-#### Resize TTY
+#### Get a Archive
 
-resizeTTYContainer resizes the TTY for a container.
+archiveContainer gets an tar archive of a resource inside a Container.
 ```java
-docker.resizeTTYContainer("containerId", 64, 256);
-```
-
-#### Rename Container
-
-renameContianer renames a existing Container.
-```java
-docker.renameContainer("containerId", "newName");
+docker.archiveContainer("containerId", "/path/to/file");
 ```
 
 #### Extract To Container
@@ -135,20 +172,25 @@ extractToContainer extracts an archive (gzip, xz, bzip2) from the host to the co
 docker.extractToContainer("containerId", "/path/in/container", "/path/to/archive");
 ```
 
-#### Update Container
+#### Delete Container
 
-updateContainer updates the HostConfig of a Container.
+deleteContainers delete all stopped Containers.
 ```java
-ContainerUpdate updateInfo = docker.updateContainer("containerId", HostConfig.builder().build());
+ContainerDeletedInfo info = docker.deleteContainers();
 ```
 
-#### Stat Container based on resource usage
-statContainer and statContainerStream gets the current resource usage of a Container.
+#### Run Container
 
-With statContainer you get the stats once.
-
-With statContainerStream you get the stats continuously. This is running in a seperated Thread. Keep in mind that if the container exists this method doesn't throw an error even if the container is not running (e.g stopContainer without removing it or startContainer without the `autoremove` option) and also if you stop a running container, which you have started without the `autoremove` option, on which you listen on the listening doesn't stop but the returned values aren't useful.
+runContainer creates a new Container with the given config and then starts the newly created Container.
+**Attention!** If the HostConfig.autoremove(true) option isn't used, this Method throws an error on the second run.
 ```java
-ContainerStats stats = docker.statContainer("containerId");
-docker.statContainerStream("containerId", IContainerStatListener);
+docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build());
+docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build(), "containername");
+```
+
+#### Stop Stat Stream
+
+stopStatContainerStream stopps a previously started `statContainerAsStream` Thread.
+```java
+docker.stopStatContainerStream("containerId");
 ```
