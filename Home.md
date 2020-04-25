@@ -182,7 +182,7 @@ ContainerDeletedInfo info = docker.deleteContainers();
 #### Run Container
 
 runContainer creates a new Container with the given config and then starts the newly created Container.
-**Attention!** If the HostConfig.autoremove(true) option isn't used, this Method throws an error on the second run.
+**Attention!** If the HostConfig.autoremove(true) option is used, this Method throws an error on the second run.
 ```java
 docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build());
 docker.runContianer(Containerconfig.builder().addCmd("/bin/bash").build(), "containername");
