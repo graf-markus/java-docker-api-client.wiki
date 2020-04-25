@@ -4,7 +4,7 @@
 
 ### Setup:
 
-As Dependencies this OSGi Plug-In requires [com.google.gson](https://github.com/google/gson), [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi) and [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi)
+As Dependencies this OSGi Plug-In requires [com.google.gson](https://github.com/google/gson), [org.apache.httpcomponents.httpcore](http://hc.apache.org/downloads.cgi) and [org.apache.httpcomponents.httpclient](http://hc.apache.org/downloads.cgi)
 
 ```java
 IDockerClient docker = DockerClientBuilder.builder().setUrl("http://localhost:2375").build();
